@@ -1,0 +1,488 @@
+/* ====================== shared ============================= */
+
+:root {
+    --color-primary: #c9a000;
+    --color-primary-bg: white;
+    --color-text: #6b6b6b;
+    --color-border: rgba(0, 0, 0, 0.08);
+    --color-bg: #f8f7f4;
+    --color-dark: #1a1a1a;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+a {
+    text-decoration: none;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+h7 {
+    margin: 0;
+}
+
+.container {
+    margin: 0 auto;
+    width: 96%;
+    max-width: 1000px;
+}
+
+.section-header {
+    font-size: 25px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    letter-spacing: 1px;
+    color: var(--color-dark);
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    margin-top: 100px;
+}
+
+/* ======================== Navigation ========================== */
+
+header {
+    position: fixed;
+    z-index: 100;
+    width: 100%;
+    top: 0;
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+
+    nav {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        #logo {
+            font-size: 25px;
+        }
+
+        #nav-links {
+            display: flex;
+            flex-direction: row;
+            gap: 25px;
+
+            a {
+                color: var(--color-text);
+                text-decoration: none;
+                transition: color 0.5s;
+                position: relative;
+                text-transform: uppercase;
+
+                &:hover {
+                    color: black;
+                }
+            }
+        }
+
+        .menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+
+            div {
+                width: 22px;
+                height: 3px;
+                background: var(--color-dark);
+                border-radius: 2px;
+                transition: transform 0.3s, opacity 0.3s;
+            }
+        }
+
+
+    }
+}
+
+/* ======================== HERO PROFILE ======================= */
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+
+        .hero-name {
+            font-size: 3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+            color: var(--color-dark);
+
+            span {
+                color: var(--color-primary);
+            }
+        }
+
+        .hero-real-name {
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-text);
+        }
+
+        .hero-quote {
+            font-style: italic;
+            color: var(--color-text);
+            width: 60%;
+            margin: 0 auto;
+            border-left: 3px solid var(--color-primary);
+            padding-left: 20px;
+        }
+    }
+
+    .hero-image {
+        display: flex;
+        justify-content: center;
+
+        img {
+            width: 100%;
+            max-width: 400px;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+    }
+}
+
+/* =========================== BIO ========================= */
+
+.bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+
+    .bio-image {
+        display: flex;
+        justify-content: center;
+
+        img {
+            max-width: 400px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: var(--radius-lg);
+        }
+    }
+
+    .bio-content {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+
+        p {
+            color: var(--color-text);
+            line-height: 1.5;
+            text-indent: 30px;
+        }
+
+        .bio-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+
+            .bio-tag {
+                padding: 5px 14px;
+                border-radius: 50px;
+                font-size: 0.75rem;
+                font-weight: bold;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                border: 1px solid var(--color-primary);
+                color: var(--color-primary);
+                background: var(--color-primary-bg);
+            }
+        }
+    }
+}
+
+/* ============================== GALLERY =========================== */
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+
+    .gallery-item {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        &:hover img {
+            transform: scale(1.06);
+        }
+    }
+}
+
+/* =============================== ABILITIES ================================= */
+
+#abilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
+
+    .ability-card {
+        background: var(--color-bg);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        padding: 28px 24px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: border-color 0.3s, box-shadow 0.3s;
+
+        &:hover {
+            border-color: rgba(201, 160, 0, 0.2);
+            box-shadow: var(--shadow);
+        }
+
+        .ability-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            margin: 0 auto;
+            font-size: 1.6rem;
+        }
+
+        h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin: 0;
+            letter-spacing: 1px;
+            color: var(--color-dark);
+        }
+
+        p {
+            font-size: 0.85rem;
+            color: var(--color-text);
+            line-height: 1.65;
+        }
+    }
+}
+
+/* =============== QUOTES =================== */
+
+#quotes {
+    #quotes-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+
+        .quote-card {
+            background: var(--color-bg);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding: 28px 24px;
+            transition: box-shadow 0.3s;
+
+            &:hover {
+                box-shadow: var(--shadow);
+            }
+        }
+
+
+        .quote-text {
+            font-size: 0.95rem;
+            font-style: italic;
+            line-height: 1.75;
+            margin-bottom: 14px;
+            margin: 0;
+            color: var(--color-text);
+
+            &::before {
+                content: '«';
+            }
+
+            &::after {
+                content: '»'
+            }
+        }
+
+        .quote-source {
+            font-size: 0.78rem;
+            color: var(--color-primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    }
+}
+
+
+/* =================== FOOTER ========================== */
+
+.footer {
+    margin-top: 40px;
+    padding: 40px 0;
+    text-align: center;
+    background-color: var(--color-bg);
+
+    .footer-labels {
+        font-size: 0.78rem;
+        color: var(--color-text-light);
+        margin-bottom: 16px;
+        display: flex;
+        justify-content: center;
+        flex-direction: row;
+        gap: 20px;
+    }
+
+    .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        flex-wrap: wrap;
+
+        a {
+            font-size: 0.78rem;
+            color: var(--color-text);
+            transition: color 0.3s;
+
+            &:hover {
+                color: var(--color-primary);
+            }
+        }
+    }
+}
+
+/* ==================== RESPONSIVE ============================= */
+
+@media (max-width: 768px) {
+
+    header {
+        nav {
+            #nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--color-primary-bg);
+                flex-direction: column;
+                justify-content: center;
+                gap: 20px;
+                text-align: center;
+                transition: right 0.5s;
+                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+
+                a {
+                    font-size: 1.5rem;
+                }
+
+                &.open {
+                    right: 0;
+                }
+            }
+
+            .menu-btn {
+                display: flex;
+                z-index: 1001;
+
+                &.active {
+                    div:nth-child(1) {
+                        transform: translateY(8px) rotate(45deg);
+                    }
+
+                    div:nth-child(2) {
+                        opacity: 0;
+                    }
+
+                    div:nth-child(3) {
+                        transform: translateY(-8px) rotate(-45deg);
+                    }
+                }
+            }
+        }
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .bio-grid {
+        grid-template-columns: 1fr;
+
+        .bio-content {
+            order: 1;
+        }
+
+        .bio-image {
+            order: 2;
+        }
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+/* ====================== ANIMATIONS ====================== */
+
+.from-bottom {
+    animation-name: anim-from-bottom;
+    animation-timing-function: linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 25%;
+}
+
+@keyframes anim-from-bottom {
+    0% {
+        opacity: 0;
+        scale: 0;
+        transform: translate(0, 100px);
+    }
+
+    100% {
+        opacity: 1;
+        scale: 1;
+        transform: translate(0, 0);
+    }
+}
