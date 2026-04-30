@@ -21,5 +21,5 @@ menuBtn.addEventListener('click', () => {
 });
 
 navLinks.querySelectorAll('a').forEach(a => {
-    a.addEventListener('click', menu(false));
+    a.addEventListener('click', () => menu(false));
 });
