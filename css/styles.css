@@ -54,10 +54,12 @@ h7 {
 }
 
 main {
-    display: flex;
-    flex-direction: column;
-    gap: 60px;
-    margin-top: 100px;
+    .container {
+        display: flex;
+        flex-direction: column;
+        gap: 60px;
+        margin-top: 100px;
+    }
 }
 
 /* ======================== Navigation ========================== */
@@ -115,7 +117,6 @@ header {
                 transition: transform 0.3s, opacity 0.3s;
             }
         }
-
 
     }
 }
@@ -182,7 +183,7 @@ header {
 .bio-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 56px;
+    gap: 40px;
     align-items: center;
 
     .bio-image {
@@ -212,7 +213,6 @@ header {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
-            margin-top: 24px;
 
             .bio-tag {
                 padding: 5px 14px;
@@ -409,7 +409,6 @@ header {
                 gap: 20px;
                 text-align: center;
                 transition: right 0.5s;
-                box-shadow: -8px 0 32px rgba(0, 0, 0, 0.1);
                 z-index: 999;
 
                 a {
